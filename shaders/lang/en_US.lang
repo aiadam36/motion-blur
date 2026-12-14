@@ -1,0 +1,20 @@
+option.BLUR_STRENGTH=Motion Blur Strength
+option.BLUR_STRENGTH.comment=Controls how strong the directional motion blur effect is.
+
+option.BLUR_SAMPLES=Blur Samples
+option.BLUR_SAMPLES.comment=Number of samples along the motion vector. Higher values look smoother but cost more GPU time.
+
+option.MAX_BLUR_RADIUS=Max Blur Radius
+option.MAX_BLUR_RADIUS.comment=Maximum screen-space blur distance to prevent artifacts during rapid turns or lag spikes.
+
+option.FRAME_TIME_SCALING=Framerate-Independent Blur
+option.FRAME_TIME_SCALING.comment=Scales blur intensity based on frame time so it looks consistent across different framerates.
+
+option.DITHERING=Sample Dithering
+option.DITHERING.comment=Adds subtle per-pixel jitter to smooth out banding at lower sample counts.
+
+option.LINEAR_BLENDING=Linear Color Blending
+option.LINEAR_BLENDING.comment=Averages samples in linear color space to prevent dark halos around bright edges.
+
+option.EXCLUDE_HAND=Exclude Hand
+option.EXCLUDE_HAND.comment=Keeps the first-person hand and held item sharp when turning the camera.
