@@ -17,7 +17,6 @@ uniform float alphaTestRef;
 #ifdef USE_FOG
 uniform vec3 fogColor;
 uniform float fogStart;
-uniform float fogEnd;
 uniform float fogDensity;
 uniform int fogMode;
 #endif
@@ -28,6 +27,7 @@ varying vec2 lmcoord;
 #endif
 #ifdef USE_FOG
 varying float fogDist;
+varying float invFogRange;
 #endif
 varying vec4 glcolor;
 
@@ -54,7 +54,7 @@ void main() {
         float d = fogDensity * fogDist;
         fogFactor = 1.0 - clamp(exp(-(d * d)), 0.0, 1.0);
     } else { // GL_LINEAR (9729)
-        fogFactor = clamp((fogDist - fogStart) / max(fogEnd - fogStart, 0.0001), 0.0, 1.0);
+        fogFactor = clamp((fogDist - fogStart) * invFogRange, 0.0, 1.0);
     }
     color.rgb = mix(color.rgb, fogColor, fogFactor);
 #endif

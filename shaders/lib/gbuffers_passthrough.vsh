@@ -5,6 +5,10 @@ precision highp float;
 #ifdef USE_VANILLA_LIGHTING
 uniform mat4 gbufferModelViewInverse;
 #endif
+#ifdef USE_FOG
+uniform float fogStart;
+uniform float fogEnd;
+#endif
 
 varying vec2 texcoord;
 #ifdef USE_LIGHTMAP
@@ -12,6 +16,7 @@ varying vec2 lmcoord;
 #endif
 #ifdef USE_FOG
 varying float fogDist;
+varying float invFogRange;
 #endif
 varying vec4 glcolor;
 
@@ -24,6 +29,7 @@ void main() {
 #endif
 #ifdef USE_FOG
     fogDist = length(viewPos.xyz);
+    invFogRange = 1.0 / max(fogEnd - fogStart, 0.0001);
 #endif
     glcolor = gl_Color;
 
