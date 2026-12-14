@@ -3,9 +3,14 @@
 #define BLUR_STRENGTH 1.0 // [0.25 0.5 0.75 1.0 1.25 1.5 2.0]
 #define BLUR_SAMPLES 8 // [4 6 8 12 16]
 #define MAX_BLUR_RADIUS 0.05 // [0.02 0.03 0.05 0.08 0.12]
+#define EXCLUDE_HAND
 
 uniform sampler2D colortex0;
 uniform sampler2D depthtex0;
+#ifdef EXCLUDE_HAND
+uniform sampler2D depthtex1;
+uniform sampler2D depthtex2;
+#endif
 
 uniform mat4 gbufferProjectionInverse;
 uniform mat4 gbufferModelViewInverse;
@@ -35,6 +40,16 @@ vec2 getPreviousTexCoord(vec2 uv, float depth) {
 
 void main() {
     vec3 baseColor = texture2D(colortex0, texcoord).rgb;
+
+#ifdef EXCLUDE_HAND
+    float depth1 = texture2D(depthtex1, texcoord).r;
+    float depth2 = texture2D(depthtex2, texcoord).r;
+    if (depth1 < depth2 - 0.00001) {
+        gl_FragColor = vec4(baseColor, 1.0);
+        return;
+    }
+#endif
+
     float depth = texture2D(depthtex0, texcoord).r;
 
     vec2 prevTexCoord = getPreviousTexCoord(texcoord, depth);
