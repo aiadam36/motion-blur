@@ -17,6 +17,8 @@ uniform sampler2D depthtex0;
 #ifdef EXCLUDE_HAND
 uniform sampler2D colortex1;
 #endif
+// colortex1 defaults to clearing to vec4(1.0) in Iris/OptiFine; clear to 0 so only hand pixels match.
+const vec4 colortex1ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 
 #ifdef FRAME_TIME_SCALING
 uniform float frameTime;
